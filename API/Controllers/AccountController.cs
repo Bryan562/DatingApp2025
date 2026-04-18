@@ -41,7 +41,7 @@ public class AccountController(AppDbContext context, ITokenService tokenService)
         var user = await context.Users.SingleOrDefaultAsync(x => x.Email.ToLower() == loginDto.Email.ToLower());
         if (user == null) return Unauthorized("Invalid email");
 
-        using var hmac = new HMACSHA512(user.PasswordSalt);
+        using var hmac = new HMACSHA256(user.PasswordSalt);
         var computedHas = hmac.ComputeHash(Encoding.UTF8.GetBytes(loginDto.Password));
 
         for (int i = 0; i < computedHas.Length; i++)
